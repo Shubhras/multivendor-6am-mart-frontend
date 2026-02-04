@@ -8,12 +8,12 @@ import {
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBl3JdpswAWRYq_uRYb3re4th7zw46srmw",
-  authDomain: "ocass-a1f8f.firebaseapp.com",
-  projectId: "ocass-a1f8f",
-  storageBucket: "ocass-a1f8f.firebasestorage.app",
-  messagingSenderId: "1070944386226",
-  appId: "1:1070944386226:web:c074dd7b823bd0c8f69dab",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
 const firebaseApp = !getApps().length
@@ -43,8 +43,7 @@ export const fetchToken = async (setTokenFound, setFcmToken) => {
     if (!messaging) return;
 
     const currentToken = await getToken(messaging, {
-      vapidKey:
-        "BNmJ3QIt0Q3GG9t8TJxhKgYz2P8OLzXLrCheo4FGt19NTuXUg4INF_taXcmP_UCxf4WhdiTtamxTTxgprUPqXuM",
+      vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
     });
 
     if (currentToken) {

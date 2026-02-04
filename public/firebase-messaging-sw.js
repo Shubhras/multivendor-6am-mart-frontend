@@ -4,7 +4,8 @@ importScripts(
 importScripts(
   "https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js"
 );
-// // Initialize the Firebase app in the service worker by passing the generated config
+
+// Initialize the Firebase app in the service worker by passing the generated config
 const firebaseConfig = {
   apiKey: "AIzaSyBl3JdpswAWRYq_uRYb3re4th7zw46srmw",
   authDomain: "ocass-a1f8f.firebaseapp.com",
@@ -15,10 +16,10 @@ const firebaseConfig = {
   measurementId: "G-KSTP4JBZZ4",
 };
 
-firebase?.initializeApp(firebaseConfig);
+firebase.initializeApp(firebaseConfig);
 
 // Retrieve firebase messaging
-const messaging = firebase?.messaging();
+const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage(function (payload) {
   const notificationTitle = payload.notification.title;
